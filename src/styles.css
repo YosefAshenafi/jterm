@@ -109,6 +109,9 @@ body {
   align-items: stretch;
   flex: 1 1 auto;
   min-width: 0;
+  padding-left: 6px;
+}
+.mac .tabbar {
   padding-left: 78px; /* clear the macOS traffic lights */
 }
 

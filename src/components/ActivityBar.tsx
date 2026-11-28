@@ -2,11 +2,12 @@ import { ReactNode } from "react";
 import { useStore } from "../state/store";
 import { SidebarView } from "../state/store";
 import { ExplorerIcon, GitBranchIcon, PinIcon, SearchIcon } from "./icons";
+import { hint } from "../platform";
 
 const ITEMS: { view: SidebarView; label: string; icon: ReactNode }[] = [
-  { view: "explorer", label: "Explorer", icon: <ExplorerIcon /> },
-  { view: "search", label: "Search  ·  ⌘⇧F", icon: <SearchIcon /> },
-  { view: "git", label: "Source Control  ·  ⌘⇧G", icon: <GitBranchIcon /> },
+  { view: "explorer", label: `Explorer  ·  ${hint("⌘B")}`, icon: <ExplorerIcon /> },
+  { view: "search", label: `Search  ·  ${hint("⌘⇧F")}`, icon: <SearchIcon /> },
+  { view: "git", label: `Source Control  ·  ${hint("⌘⇧G")}`, icon: <GitBranchIcon /> },
 ];
 
 /** Vertical icon rail that switches the sidebar between Explorer / Search /

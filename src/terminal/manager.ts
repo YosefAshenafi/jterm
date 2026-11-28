@@ -147,6 +147,9 @@ class TerminalManager {
     term.onTitleChange((title) => this.onTitle?.(paneId, title));
 
     term.attachCustomKeyEventHandler((ev) => {
+      // An app shortcut (handled by the window listener, which runs first in
+      // the capture phase) must not also reach the shell as a control code.
+      if (ev.defaultPrevented) return false;
       if (ev.key === "Enter" && ev.shiftKey && !ev.ctrlKey && !ev.altKey && !ev.metaKey) {
         if (ev.type === "keydown" && pane.ptyId != null) {
           this.queueWrite(paneId, pane.ptyId, "\x1b\r");

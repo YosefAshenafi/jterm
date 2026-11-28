@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-11-28
+
+### Fixed
+
+- **Every shortcut now works on Windows and Linux.** Commands that macOS tells
+  apart only by ⇧ (⌘J / ⌘⇧J, ⌘D / ⌘⇧D) could never fire there, because the
+  chord is already Ctrl+Shift: toggling the bottom panel, the file tree, Quick
+  Open, find, go to line, split top/bottom and switching tabs were all
+  unreachable. They now have their own keys (Ctrl+Shift+E splits top/bottom,
+  Ctrl+Shift+` adds a panel terminal, Ctrl+Shift+1…9 switch tabs), and plain
+  Ctrl+S / F / G / W / P / B / J work outside the terminal, as in VS Code.
+  See the README's shortcut tables.
+- App shortcuts no longer also reach the shell as a control code.
+- Tooltips show Windows keys (Ctrl+Shift+F) instead of ⌘⇧F off macOS.
+- The tab strip no longer leaves room for macOS window buttons on Windows.
+- Frontend tests run on Node 22+ too, whose built-in `localStorage` hid
+  jsdom's.
+
 ### Added
 
 - **Session restore**: reopening the app — after a quit, a crash, or a reboot —
@@ -100,6 +118,7 @@ tabs, recursive split panes, full mouse support, and a VS Code-style workspace.
   files larger than 2 MB, and cancels superseded queries so rapid typing never
   piles up scans.
 
-[Unreleased]: https://github.com/yosefashenafi/jterm/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/yosefashenafi/jterm/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/yosefashenafi/jterm/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/yosefashenafi/jterm/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/yosefashenafi/jterm/releases/tag/v0.1.0

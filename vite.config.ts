@@ -27,5 +27,9 @@ export default defineConfig(async () => ({
 
   test: {
     environment: "jsdom",
+    // Node 25+ ships its own localStorage global (undefined without
+    // --localstorage-file), which hides the jsdom one. Turn it off in tests.
+    // @ts-expect-error process is a nodejs global
+    execArgv: Number(process.versions.node.split(".")[0]) >= 22 ? ["--no-experimental-webstorage"] : [],
   },
 }));

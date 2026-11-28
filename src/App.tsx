@@ -15,6 +15,7 @@ import { WorkArea } from "./components/WorkArea";
 import { CommandPalette } from "./components/CommandPalette";
 import { explorerHovered } from "./components/ExplorerPanel";
 import { isMac } from "./platform";
+import { appChord } from "./keymap";
 
 type TextField = HTMLInputElement | HTMLTextAreaElement;
 
@@ -125,39 +126,41 @@ export default function App() {
       state.tabs.find((t) => t.id === state.activeTabId)?.activePaneId;
 
     const onKey = (e: KeyboardEvent) => {
-      const mod = isMac ? e.metaKey && !e.ctrlKey : e.ctrlKey && e.shiftKey;
-      if (!mod) return;
-      const k = e.key.toLowerCase();
+      const el = e.target as HTMLElement | null;
+      const inTerminal = !!el?.closest(".terminal-host");
+      // ⌘ chords on macOS; Ctrl+Shift (or plain Ctrl outside the shell) on
+      // Windows/Linux, translated to the same chords. See keymap.ts.
+      const chord = appChord(e, isMac, inTerminal);
+      if (!chord) return;
+      const k = chord.key;
+      const shift = chord.shift;
       const run = (fn: () => void) => {
         e.preventDefault();
         fn();
       };
 
-      if (k === "b" && !e.shiftKey) return run(() => {
+      if (k === "b" && !shift) return run(() => {
         const showingExplorer =
           (store.sidebarOpen || store.sidebarPeek) && store.sidebarView === "explorer";
         if (showingExplorer) store.hideSidebar();
         else store.openSidebarView("explorer");
       });
-      if (k === "f" && e.shiftKey) return run(() => store.openSidebarView("search"));
-      if (k === "g" && e.shiftKey) return run(() => store.openSidebarView("git"));
-      if (k === "j" && e.shiftKey) return run(() => store.addPanelTerminal());
-      if (k === "j" && !e.shiftKey) return run(() => store.togglePanel());
-      if (k === "p" && !e.shiftKey) return run(() => store.openQuickFiles());
-      if (k === "g" && !e.shiftKey) return run(() => store.openGoToLine());
-      if (k === "f" && !e.shiftKey) return run(() => store.openFind());
+      if (k === "f" && shift) return run(() => store.openSidebarView("search"));
+      if (k === "g" && shift) return run(() => store.openSidebarView("git"));
+      if (k === "j" && shift) return run(() => store.addPanelTerminal());
+      if (k === "j" && !shift) return run(() => store.togglePanel());
+      if (k === "p" && !shift) return run(() => store.openQuickFiles());
+      if (k === "g" && !shift) return run(() => store.openGoToLine());
+      if (k === "f" && !shift) return run(() => store.openFind());
       if (k === "=" || k === "+" || k === "-" || k === "_" || k === "0") {
-        const t = e.target as HTMLElement | null;
         const onEditor =
-          !!t?.closest(".editor-body") ||
+          !!el?.closest(".editor-body") ||
           (store.focusRegion === "editor" && !!store.editor.activePath);
         const delta = k === "0" ? 0 : k === "-" || k === "_" ? -1 : 1;
         return run(() => store.zoom(onEditor ? "editor" : "terminal", delta));
       }
 
-      const el = e.target as HTMLElement | null;
       const tag = el?.tagName;
-      const inTerminal = !!el?.closest(".terminal-host");
       const inEditor = !!el?.closest(".editor-body");
       const inField = !inTerminal && !inEditor && (tag === "INPUT" || tag === "TEXTAREA");
       const editorFocused =
@@ -171,6 +174,9 @@ export default function App() {
         }
         return;
       }
+      // Plain Ctrl+W / Ctrl+S mean "this file" in the editor; with focus on a
+      // button or the tree they must not close or act on a terminal pane.
+      if (chord.plain) return;
 
       if (k === "t") return run(store.newTab);
       if (k === "w") return run(store.closeActivePane);
@@ -191,16 +197,11 @@ export default function App() {
         if (id && terminals.getSelection(id)) return run(() => terminals.copy(id));
         return;
       }
-      if (isMac && k >= "1" && k <= "9") {
+      if (k >= "1" && k <= "9") {
         return run(() => store.selectTabIndex(Number(k) - 1));
       }
-      if (isMac) {
-        if (k === "d" && !e.shiftKey) return run(() => store.split("row"));
-        if (k === "d" && e.shiftKey) return run(() => store.split("column"));
-      } else {
-        if (k === "d") return run(() => store.split("row"));
-        if (k === "e") return run(() => store.split("column"));
-      }
+      if (k === "d" && !shift) return run(() => store.split("row"));
+      if (k === "d" && shift) return run(() => store.split("column"));
     };
 
     window.addEventListener("keydown", onKey, true);
@@ -208,7 +209,7 @@ export default function App() {
   }, [state, store]);
 
   return (
-    <div className="app">
+    <div className={isMac ? "app mac" : "app"}>
       <div className="titlebar" data-tauri-drag-region="deep">
         <TabBar />
       </div>

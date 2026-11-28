@@ -160,51 +160,53 @@ parsing helpers.
 ## Keyboard shortcuts
 
 Everything below is also reachable with the mouse (tab-bar buttons, divider
-drag, activity bar, right-click menu), so you never *need* the keyboard. macOS
-bindings are shown; on **Windows/Linux** substitute **Ctrl+Shift** for ⌘, so
-plain `^C`/`^D`/`^W` stay with the shell.
+drag, activity bar, right-click menu), so you never *need* the keyboard. On
+Windows and Linux the terminal keeps plain Ctrl (`^C`, `^D`, `^W`, `^B`…), so
+app shortcuts there are **Ctrl+Shift**. Outside the terminal (the editor, the
+tree, text boxes) the plain-Ctrl ones in the editor table work too.
 
 **Tabs & panes**
 
-| Action                             | Shortcut  |
-| ---------------------------------- | --------- |
-| New tab                            | ⌘T        |
-| Switch to tab N                    | ⌘1 … ⌘9   |
-| Close focused pane / file tab      | ⌘W        |
-| Split left / right                 | ⌘D        |
-| Split top / bottom                 | ⌘⇧D       |
-| Cycle pane focus                   | ⌘] / ⌘[   |
-| Maximize / restore the active pane | ⌘M        |
+| Action                             | macOS     | Windows / Linux          |
+| ---------------------------------- | --------- | ------------------------ |
+| New tab                            | ⌘T        | Ctrl+Shift+T             |
+| Switch to tab N                    | ⌘1 … ⌘9   | Ctrl+Shift+1 … 9         |
+| Close focused pane / file tab      | ⌘W        | Ctrl+Shift+W             |
+| Split left / right                 | ⌘D        | Ctrl+Shift+D             |
+| Split top / bottom                 | ⌘⇧D       | Ctrl+Shift+E             |
+| Cycle pane focus                   | ⌘] / ⌘[   | Ctrl+Shift+] / [         |
+| Maximize / restore the active pane | ⌘M        | Ctrl+Shift+M             |
 
 **Workspace & panels**
 
-| Action                            | Shortcut |
-| --------------------------------- | -------- |
-| Toggle the file explorer          | ⌘B       |
-| Search across the folder          | ⌘⇧F      |
-| Source Control (Git)              | ⌘⇧G      |
-| Toggle the bottom terminal panel  | ⌘J       |
-| New terminal in the bottom panel  | ⌘⇧J      |
-| Quick Open files                  | ⌘P       |
+| Action                            | macOS | Windows / Linux |
+| --------------------------------- | ----- | --------------- |
+| Toggle the file explorer          | ⌘B    | Ctrl+Shift+B    |
+| Search across the folder          | ⌘⇧F   | Ctrl+Shift+F    |
+| Source Control (Git)              | ⌘⇧G   | Ctrl+Shift+G    |
+| Toggle the bottom terminal panel  | ⌘J    | Ctrl+Shift+J    |
+| New terminal in the bottom panel  | ⌘⇧J   | Ctrl+Shift+`    |
+| Quick Open files                  | ⌘P    | Ctrl+Shift+P    |
 
 **Editor**
 
-| Action                | Shortcut       |
-| --------------------- | -------------- |
-| Save the active file  | ⌘S             |
-| Find in file          | ⌘F             |
-| Go to line            | ⌘G             |
-| Zoom in / out / reset | ⌘+ / ⌘- / ⌘0   |
+| Action                | macOS          | Windows / Linux             |
+| --------------------- | -------------- | --------------------------- |
+| Save the active file  | ⌘S             | Ctrl+S                      |
+| Close the file        | ⌘W             | Ctrl+W                      |
+| Find in file          | ⌘F             | Ctrl+F                      |
+| Go to line            | ⌘G             | Ctrl+G                      |
+| Zoom in / out / reset | ⌘+ / ⌘- / ⌘0   | Ctrl+= / Ctrl+- / Ctrl+0    |
+
+Zoom also works over a terminal, and Ctrl/⌘ + mouse wheel zooms whatever is
+under the pointer.
 
 **Clipboard**
 
-| Action          | Shortcut |
-| --------------- | -------- |
-| Copy selection  | ⌘C       |
-| Paste           | ⌘V       |
-
-> The single-key shortcuts (⌘B, ⌘P, ⌘G, ⌘F, ⌘J, zoom) are macOS-only for now;
-> the chorded ones work on Windows/Linux via Ctrl+Shift.
+| Action          | macOS | Windows / Linux |
+| --------------- | ----- | --------------- |
+| Copy selection  | ⌘C    | Ctrl+Shift+C    |
+| Paste           | ⌘V    | Ctrl+Shift+V    |
 
 ## Configuration
 

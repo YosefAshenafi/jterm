@@ -16,7 +16,7 @@ import { autoIndentOnEnter, detectIndentUnit } from "./indent";
 import { lineCopyText, deleteLines, pasteLineAbove } from "./lineEdit";
 import { renderMarkdown } from "./markdown";
 import { EyeIcon } from "./icons";
-import { isMac } from "../platform";
+import { hint, isMac } from "../platform";
 import { PaneTree, MenuRequest } from "./PaneTree";
 import { ContextMenu, MenuItem } from "./ContextMenu";
 import { FindBar } from "./FindBar";
@@ -431,7 +431,7 @@ export function WorkArea() {
   };
 
   const selectTerminal = () => store.showTerminalView();
-  const saveHint = isMac ? "⌘S" : "Ctrl+Shift+S";
+  const saveHint = hint("⌘S");
 
   return (
     <div className="workarea">
@@ -655,7 +655,7 @@ export function WorkArea() {
               <button
                 className="term-panel-add"
                 aria-label="New panel terminal"
-                title="New terminal  ·  ⌘⇧J"
+                title={`New terminal  ·  ${hint("⌘⇧J")}`}
                 onPointerDown={(e) => e.preventDefault()}
                 onClick={() => store.addPanelTerminal()}
               >
@@ -665,7 +665,7 @@ export function WorkArea() {
             <button
               className="term-panel-close"
               aria-label="Close panel"
-              title="Close panel  ·  ⌘J"
+              title={`Close panel  ·  ${hint("⌘J")}`}
               onPointerDown={(e) => e.preventDefault()}
               onClick={() => store.closePanel()}
             >

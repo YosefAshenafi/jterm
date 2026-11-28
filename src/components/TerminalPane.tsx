@@ -11,6 +11,7 @@ import {
 } from "../state/paneDnd";
 import { trackPointerDrag } from "../drag";
 import { MaximizeIcon, RestoreIcon } from "./icons";
+import { hint } from "../platform";
 import { basename, resolveCwd } from "../workspace";
 
 interface Props {
@@ -182,7 +183,7 @@ export function TerminalPane({
             <button
               className="pane-tool"
               aria-label={zoomed ? "Restore split" : "Maximize terminal"}
-              title={zoomed ? "Restore split  ·  ⌘M" : "Maximize  ·  ⌘M"}
+              title={`${zoomed ? "Restore split" : "Maximize"}  ·  ${hint("⌘M")}`}
               onPointerDown={(e) => {
                 e.stopPropagation();
                 e.preventDefault();
@@ -198,7 +199,7 @@ export function TerminalPane({
           <button
             className="pane-tool pane-tool-close"
             aria-label="Close terminal"
-            title="Close terminal  ·  ⌘W"
+            title={`Close terminal  ·  ${hint("⌘W")}`}
             onPointerDown={(e) => {
               e.stopPropagation();
               e.preventDefault();
